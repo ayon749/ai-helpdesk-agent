@@ -127,6 +127,21 @@ if __name__ == "__main__":
 
             if question.lower() == "/exit":
                 break
+            if question.lower() == "/switch":
+                session_id = input("Enter session ID: ").strip()
+                print(f"\nSwitch to Session: {session_id}")
+                print("Type /exit to quit.")
+                print("Type /reset to clear conversation history.")
+                continue
+            if question.lower() == "/history":
+              history =  memory.get_history(session_id)
+              if not history:
+                print("No conversation history found.")
+
+              for message in history:
+                print(f"{message['role'].upper()}: {message['content']}")
+
+                continue
 
             if question.lower() == "/reset":
 
